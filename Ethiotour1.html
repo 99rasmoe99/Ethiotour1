@@ -1,0 +1,1095 @@
+<head>
+  <meta charset="UTF-8" />
+  <title>Amran Tour & Travel – Explore Ethiopia</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Add scroll-margin-top to prevent fixed header from covering content */
+    section, div[id] {
+      scroll-margin-top: 80px;
+    }
+
+    /* ===========================
+       YOUR ORIGINAL CSS (UNTOUCHED, with minor compatibility fixes)
+       =========================== */
+
+    /* ========== ROOT VARIABLES ========== */
+    :root {
+      --bg-dark: #05060a;
+      --bg-elevated: #0b0d14;
+      --card-bg: #11131d;
+      --text-main: #f5f5f7;
+      --text-muted: #b3b6c2;
+      --gold: #f4c15d;
+      --gold-soft: #f4c15d33;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.65);
+      --transition-fast: 0.25s ease;
+    }
+
+    /* ========== RESET & BASE ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #111827 0, #020308 55%, #000 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    /* ========== HEADER ========== */
+    .global-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 24px;
+      background: rgba(5, 6, 10, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #1f2937;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    
+    .hero-collage {
+      position: relative;
+      width: 100%;
+      height: 90vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 4‑image collage grid */
+    .collage-grid {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+    }
+
+    .collage-item {
+      overflow: hidden;
+    }
+
+    .collage-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.75) contrast(1.1);
+      transition: transform 1.5s ease;
+    }
+
+    .collage-item:hover img {
+      transform: scale(1.08);
+    }
+
+    /* Dark cinematic overlay */
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(
+        rgba(0, 0, 0, 0.55),
+        rgba(0, 0, 0, 0.75)
+      );
+      z-index: 2;
+    }
+
+    /* Content */
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      max-width: 800px;
+      padding: 20px;
+      color: white;
+    }
+
+    .hero-content h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+      text-shadow: 0 0 18px rgba(255, 215, 0, 0.35);
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      margin-bottom: 25px;
+      line-height: 1.6;
+      opacity: 0.95;
+    }
+
+    .hero-btn {
+      display: inline-block;
+      padding: 14px 32px;
+      background: linear-gradient(90deg, #d4af37, #f5d76e);
+      color: #000;
+      font-weight: 600;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: 0.3s ease;
+    }
+
+    .hero-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 18px rgba(255, 215, 0, 0.55);
+    }
+
+    .global-header .brand {
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 1rem;
+      color: var(--gold);
+    }
+
+    .global-header .nav-links {
+      display: flex;
+      gap: 24px;
+      font-size: 0.9rem;
+    }
+
+    .global-header .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      position: relative;
+      padding-bottom: 4px;
+      transition: var(--transition-fast);
+    }
+
+    .global-header .nav-links a:hover {
+      color: #fff;
+    }
+
+    .global-header .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .global-header .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold), #f97316);
+      transition: var(--transition-fast);
+    }
+
+    /* ========== FOOTER ========== */
+    .global-footer {
+      background: #0b0d14;
+      border-top: 1px solid #1f2937;
+      padding: 48px 24px 24px;
+      margin-top: 48px;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 32px;
+    }
+
+    .footer-section h4 {
+      color: var(--gold);
+      margin-bottom: 16px;
+      font-size: 1rem;
+    }
+    
+    .footer-links ul {
+      list-style: none;
+      padding: 0;
+    }
+    
+    .footer-links li {
+      margin-bottom: 8px;
+    }
+
+    .footer-section p,
+    .footer-section a,
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      line-height: 1.6;
+      font-size: 0.9rem;
+    }
+
+    .footer-section a:hover,
+    .footer-links a:hover {
+      color: var(--gold);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 32px;
+      margin-top: 32px;
+      border-top: 1px solid #1f2937;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    /* ========== PAGE SHELL ========== */
+    .page-shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+
+    /* ========== UNIFIED GOLD BUTTON ========== */
+    .cta-btn.gold {
+      background: linear-gradient(135deg, #d4af37, #b8860b);
+      color: #000;
+      padding: 12px 26px;
+      border-radius: 6px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.3s ease;
+      display: inline-block;
+    }
+
+    .cta-btn.gold:hover {
+      background: linear-gradient(135deg, #f5d76e, #cfa93e);
+      transform: translateY(-2px);
+    }
+
+    /* ========== ADVENTURES GRID ========== */
+    .section-title {
+      color: var(--gold);
+      margin-bottom: 24px;
+      font-size: 1.8rem;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 0 16px;
+    }
+
+    .adventures-grid {
+      max-width: 1200px;
+      margin: 24px auto 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 28px;
+      padding: 0 16px;
+    }
+
+    .adventure-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid #1f2937;
+      transition: transform var(--transition-fast);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .adventure-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .adventure-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .adventure-card-content {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .adventure-card h3 {
+      color: var(--gold);
+      margin-bottom: 10px;
+      font-size: 1.3rem;
+    }
+
+    .adventure-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    /* BOOKING SECTION */
+    .booking-section {
+      padding: 80px 20px;
+      background: #0d0d0d;
+      color: #fff;
+      text-align: center;
+    }
+
+    .booking-title {
+      font-size: 42px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .booking-subtitle {
+      font-size: 18px;
+      opacity: 0.85;
+      margin-bottom: 40px;
+    }
+
+    .booking-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .booking-note {
+      font-size: 16px;
+      opacity: 0.75;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .card-link {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .card-link:hover {
+      gap: 12px;
+    }
+    
+    .adventure-card .booking-buttons {
+      margin-top: auto;
+      margin-bottom: 0;
+      gap: 12px;
+    }
+    
+    .adventure-card .booking-buttons .cta-btn.gold {
+      padding: 8px 16px;
+      font-size: 0.8rem;
+      text-align: center;
+    }
+
+    /* INFO SECTIONS */
+    .info-section {
+      max-width: 1200px;
+      margin: 48px auto 0;
+      padding: 32px;
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      border: 1px solid #1f2937;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .info-section h2 {
+      color: var(--gold);
+      margin-bottom: 16px;
+      font-size: 1.5rem;
+    }
+
+    .info-section p {
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .contact-details {
+      margin-top: 20px;
+    }
+
+    /* BUTTONS */
+    .book-btn {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 12px 28px;
+      background: linear-gradient(135deg, var(--gold), #f97316);
+      color: #000;
+      font-weight: 600;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: var(--transition-fast);
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .book-btn:hover {
+      opacity: 0.85;
+      transform: translateY(-2px);
+    }
+
+    /* MODALS */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      max-width: 500px;
+      width: 90%;
+      border: 1px solid #1f2937;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-content h2 {
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+
+    .modal-content input,
+    .modal-content select,
+    .modal-content textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      background: #0f111a;
+      border: 1px solid #1f2937;
+      border-radius: 8px;
+      color: var(--text-main);
+      font-family: inherit;
+    }
+
+    .modal-content textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      font-size: 28px;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: var(--transition-fast);
+    }
+
+    .close-modal:hover {
+      color: var(--gold);
+    }
+
+    .submit-btn {
+      width: 100%;
+      margin-top: 10px;
+    }
+    
+    #tourModalImage {
+      width: 100%;
+      border-radius: 12px;
+      margin: 10px 0;
+      object-fit: cover;
+      max-height: 250px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .global-header {
+        flex-direction: column;
+        gap: 12px;
+        padding: 16px;
+      }
+
+      .global-header .nav-links {
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      
+      .hero-collage {
+        height: 70vh;
+      }
+      
+      .hero-content h1 {
+        font-size: 1.8rem;
+      }
+      
+      .hero-content p {
+        font-size: 1rem;
+      }
+
+      .section-title {
+        font-size: 1.5rem;
+      }
+
+      .adventures-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .info-section {
+        padding: 20px;
+        margin-left: 16px;
+        margin-right: 16px;
+      }
+      
+      .booking-title {
+        font-size: 32px;
+      }
+
+      .footer-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      /* Premium Social Block */
+.social-block {
+  display: flex;
+  gap: 22px;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 25px 0;
+}
+
+.social-block a {
+  color: #f5d76e;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: 0.3s ease;
+}
+
+.social-block a:hover {
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
+}
+
+/* Mobile Stacked Layout */
+@media (max-width: 600px) {
+  .social-block {
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .social-block a {
+    font-size: 1.1rem;
+  }
+}
+
+      .footer-links ul {
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<section class="hero-collage" id="home">
+  <div class="collage-grid">
+    <div class="collage-item">
+      <img src="https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/12/6e/a0/61.jpg" alt="Lalibela Churches">
+    </div>
+    <div class="collage-item">
+      <img src="https://dynamic-media.tacdn.com/media/photo-o/2e/fe/ea/ad/caption.jpg?w=700&h=500&s=1" alt="Danakil Depression">
+    </div>
+    <div class="collage-item">
+      <img src="https://dynamic-media.tacdn.com/media/photo-o/2f/18/b4/a6/caption.jpg?w=1400&h=1000&s=1" alt="Gondar">
+    </div>
+    <div class="collage-item">
+      <img src="https://as1.ftcdn.net/v2/jpg/01/53/13/40/1000_F_153134060_id0Ggio9joo4kxNDhioZqtucnLpDCWxk.jpg" alt="Blue Nile Falls">
+    </div>
+  </div>
+
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <h1>Discover Ethiopia’s Most Iconic Adventures, Top 11 Destinations</h1>
+    <p>From ancient wonders to breathtaking landscapes — begin your journey through Ethiopia’s legendary destinations.</p>
+    <a href="#adventures" class="hero-btn">Explore Adventures</a>
+  </div>
+</section>
+
+<!-- ========== HEADER ========== -->
+<header class="global-header">
+  <div class="brand">✨ Amran Tour & Travel</div>
+  <nav class="nav-links">
+    <a href="#home">Home</a>
+    <a href="#adventures">Adventures</a>
+    <a href="#about">About</a>
+    <a href="#booking">Booking</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- ========== BOOKING SECTION ========== -->
+<section id="booking" class="booking-section">
+  <div class="container">
+    <h1 class="booking-title">Book Your Ethiopian Adventure</h1>
+    <p class="booking-subtitle">
+      Secure your tours, hotels, and travel experiences through our trusted partners.
+    </p>
+
+    <div class="booking-buttons">
+      <a href="https://www.getyourguide.com/?partner_id=PTY2GFH&cmp=amraan"
+         class="cta-btn gold" target="_blank">
+        Book Tours on GetYourGuide
+      </a>
+
+      <a href="https://www.expedia.com/affiliates/expedia-home.tjS22tu"
+         class="cta-btn gold" target="_blank">
+        Book Hotels on Expedia
+      </a>
+    </div>
+
+    <div class="booking-note">
+      <p>
+        All reservations are securely handled by our partners.  
+        For custom itineraries, private tours, or group bookings, contact us directly.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ADVENTURES SECTION ========== -->
+<h2 class="section-title" id="adventures">✨ Featured Adventures</h2>
+<div class="adventures-grid">
+
+  <!-- Tour 1: Lalibela -->
+  <div class="adventure-card" onclick="openTourModal('Lalibela Rock-Hewn Churches', '11 medieval monolithic churches carved from solid rock. UNESCO World Heritage Site.', 'https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/12/6e/a0/61.jpg', ['UNESCO World Heritage Site', '11 medieval rock-hewn churches', 'Spiritual ceremonies', 'Local village experience'])">
+    <img src="https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/12/6e/a0/61.jpg" alt="Lalibela Churches">
+    <div class="adventure-card-content">
+      <h3>🏛️ Lalibela Rock Churches</h3>
+      <p>11 medieval monolithic churches carved from solid rock. A true wonder of faith and engineering.</p>
+      <a href="#lalibela" class="card-link" onclick="event.stopPropagation();">Explore →</a>
+      <div class="booking-buttons">
+        <a href="https://www.getyourguide.com/?partner_id=PTY2GFH&cmp=amraan" 
+           class="cta-btn gold" target="_blank" onclick="event.stopPropagation();">
+          Book on GetYourGuide
+        </a>
+        <a href="https://www.expedia.com/affiliates/expedia-home.tjS22tu" 
+           class="cta-btn gold" target="_blank" onclick="event.stopPropagation();">
+          Book on Expedia
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tour 2: Simien Mountains -->
+  <div class="adventure-card" onclick="openTourModal('Simien Mountains Trekking', 'Dramatic escarpments, deep valleys, and endemic wildlife including Gelada baboons.', 'https://tse3.mm.bing.net/th/id/OIP.Se60DWP9oDjA_nlQ2ZH46AHaFN?w=968&h=681&rs=1&pid=ImgDetMain&o=7&rm=3', ['UNESCO World Heritage landscape', 'Gelada baboons', 'Ras Dashen viewpoints', 'Cliff-edge trekking'])">
+    <img src="https://tse3.mm.bing.net/th/id/OIP.Se60DWP9oDjA_nlQ2ZH46AHaFN?w=968&h=681&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Simien Mountains">
+    <div class="adventure-card-content">
+      <h3>🏔️ Simien Mountains Trekking</h3>
+      <p>Dramatic escarpments and endemic wildlife in Africa's most breathtaking highlands.</p>
+      <a href="#simien" class="card-link" onclick="event.stopPropagation();">Explore →</a>
+      <div class="booking-buttons">
+        <a href="https://www.getyourguide.com/?partner_id=PTY2GFH&cmp=amraan" 
+           class="cta-btn gold" target="_blank" onclick="event.stopPropagation();">
+          Book on GetYourGuide
+        </a>
+        <a href="https://www.expedia.com/affiliates/expedia-home.tjS22tu" 
+           class="cta-btn gold" target="_blank" onclick="event.stopPropagation();">
+          Book on Expedia
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tour 3: Danakil Depression -->
+  <div class="adventure-card" onclick="openTourModal('Danakil Depression Expedition', 'Surreal landscapes, sulfur fields, and Earth\'s only active lava lake.', 'https://dynamic-media.tacdn.com/media/photo-o/2e/fe/ea/ad/caption.jpg?w=700&h=500&s=1', ['Dallol sulfur fields', 'Erta Ale lava lake', 'Camel caravans', 'Salt miners of Afar'])">
+    <img src="https://dynamic-media.tacdn.com/media/photo-o/2e/fe/ea/ad/caption.jpg?w=700&h=500&s=1" alt="Danakil Depression">
+    <div class="adventure-card-content">
+      <h3>🌋 Danakil Depression</h3>
+      <p>Surreal landscapes, sulfur fields, and one of the hottest places on Earth.</p>
+      <a href="#danakil" class="card-link" onclick="event.stopPropagation();">Explore →</a>
+      <div class="booking-buttons">
+        <a href="https://www.getyourguide.com/?partner_id=PTY2GFH&cmp=amraan" 
+           class="cta-btn gold" target="_blank" onclick="event.stopPropagation();">
+          Book on GetYourGuide
+        </a>
+        <a href="https://www.expedia.com/affiliates/expedia-home.tjS22tu" 
+           class="cta-btn gold" target="_blank" onclick="event.stopPropagation();">
+          Book on Expedia
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tour 4: Omo Valley -->
+  <div class="adventure-card" onclick="openTourModal('Omo Valley Cultural Experience', 'Meet diverse tribes and experience one of the world\'s richest living cultures.', 'https://tse4.mm.bing.net/th/id/OIP.Qe0TYoanX5NNbTnnk4OTygHaEO?rs=1&pid=ImgDetMain&o=7&rm=3', ['Hamar tribe', 'Mursi tribe with lip plates', 'Karo body painting', 'Cultural ceremonies'])">
+    <img src="https://tse4.mm.bing.net/th/id/OIP.Qe0TYoanX5NNbTnnk4OTygHaEO?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Omo Valley">
+    <div class="adventure-card-content">
+      <h3>🎭 Omo Valley</h3>
+      <p>Meet diverse tribes and experience living cultures along the Omo River.</p>
+      <a href="#omo" class="card-link" onclick="event.stopPropagation();">Explore →</a>
+      <div class="booking-buttons">
+        <a href="https://www.getyourguide.com/?partner_id=PTY2GFH&cmp=amraan" 
+           class="cta-btn gold" target="_blank" onclick="event.stopPropagation();">
+          Book on GetYourGuide
+        </a>
+        <a href="https://www.expedia.com/affiliates/expedia-home.tjS22tu" 
+           class="cta-btn gold" target="_blank" onclick="event.stopPropagation();">
+          Book on Expedia
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tour 5: Harar -->
+  <div class="adventure-card" onclick="openTourModal('Harar Walled City & Hyenas', 'Ancient walled city known for narrow alleys, colorful markets, and hyena feeding ritual.', 'https://media.istockphoto.com/id/1326887566/photo/traditional-harari-house.jpg?s=1024x1024&w=is&k=20&c=SZ-GtwfLn0IKtF7UjI5baQAvPFuIKJZ6sEQIBg62PfA=', ['UNESCO walled city', 'Hyena feeding ceremony', 'Harari cultural houses', 'Colorful markets'])">
+    <img src="https://media.istockphoto.com/id/1326887566/photo/traditional-harari-house.jpg?s=1024x1024&w=is&k=20&c=SZ-GtwfLn0IKtF7UjI5baQAvPFuIKJZ6sEQIBg62PfA=" alt="Harar">
+    <div class="adventure-card-content">
+      <h3>🏰 Harar Walled City</h3>
+      <p>Ancient city with 368 alleys, vibrant markets, and the famous hyena feeding.</p>
+      <a href="#harar" class="card-link" onclick="event.stopPropagation();">Explore →</a>
+      <div class="booking-buttons">
+        <a href="https://www.getyourguide.com/?partner_id=PTY2GFH&cmp=amraan" 
+           class="cta-btn gold" target="_blank" onclick="event.stopPropagation();">
+          Book on GetYourGuide
+        </a>
+        <a href="https://www.expedia.com/affiliates/expedia-home.tjS22tu" 
+           class="cta-btn gold" target="_blank" onclick="event.stopPropagation();">
+          Book on Expedia
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tour 6: Gondar -->
+  <div class="adventure-card" onclick="openTourModal('Gondar Castles & History', 'Royal castles, ancient baths, and imperial history of Ethiopia\'s Camelot.', 'https://dynamic-media.tacdn.com/media/photo-o/2f/18/b4/a6/caption.jpg?w=1400&h=1000&s=1', ['Fasil Ghebbi Royal Enclosure', 'Fasilides\' Bath', 'Debre Berhan Selassie Church', 'Historic walking tour'])">
+    <img src="https://dynamic-media.tacdn.com/media/photo-o/2f/18/b4/a6/caption.jpg?w=1400&h=1000&s=1" alt="Gondar">
+    <div class="adventure-card-content">
+      <h3>👑 Gondar Castles</h3>
+      <p>Royal castles and imperial history in the "Camelot of Africa".</p>
+      <a href="#gondar" class="card-link" onclick="event.stopPropagation();">Explore →</a>
+      <div class="booking-buttons">
+        <a href="https://www.getyourguide.com/?partner_id=PTY2GFH&cmp=amraan" 
+           class="cta-btn gold" target="_blank" onclick="event.stopPropagation();">
+          Book on GetYourGuide
+        </a>
+        <a href="https://www.expedia.com/affiliates/expedia-home.tjS22tu" 
+           class="cta-btn gold" target="_blank" onclick="event.stopPropagation();">
+          Book on Expedia
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tour 7: Addis Ababa -->
+  <div class="adventure-card" onclick="openTourModal('Addis Ababa City & Culture', 'Vibrant mix of museums, cuisine, coffee culture, and bustling markets.', 'https://images.pexels.com/photos/30177512/pexels-photo-30177512/free-photo-of-addis-ababa-skyline-at-sunset.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&dpr=2', ['National Museum (Lucy)', 'Mercato - Africa\'s largest market', 'Authentic Ethiopian cuisine', 'Coffee ceremony experience'])">
+    <img src="https://images.pexels.com/photos/30177512/pexels-photo-30177512/free-photo-of-addis-ababa-skyline-at-sunset.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&dpr=2" alt="Addis Ababa">
+    <div class="adventure-card-content">
+      <h3>🏙️ Addis Ababa City & Culture</h3>
+      <p>Vibrant capital with rich history, museums, and authentic coffee culture.</p>
+      <a href="#addis" class="card-link" onclick="event.stopPropagation();">Explore →</a>
+      <div class="booking-buttons">
+        <a href="https://www.getyourguide.com/?partner_id=PTY2GFH&cmp=amraan" 
+           class="cta-btn gold" target="_blank" onclick="event.stopPropagation();">
+          Book on GetYourGuide
+        </a>
+        <a href="https://www.expedia.com/affiliates/expedia-home.tjS22tu" 
+           class="cta-btn gold" target="_blank" onclick="event.stopPropagation();">
+          Book on Expedia
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tour 8: Lake Tana -->
+  <div class="adventure-card" onclick="openTourModal('Lake Tana Monasteries', 'Ancient island monasteries and the source of the Blue Nile.', 'https://dynamic-media.tacdn.com/media/photo-o/2f/06/12/75/caption.jpg?w=700&h=500&s=1', ['Boat trip to monasteries', 'Ancient manuscripts', 'Blue Nile source', 'Local markets'])">
+    <img src="https://dynamic-media.tacdn.com/media/photo-o/2f/06/12/75/caption.jpg?w=700&h=500&s=1" alt="Lake Tana">
+    <div class="adventure-card-content">
+      <h3>⛵ Lake Tana Monasteries</h3>
+      <p>Ancient island monasteries and the source of the Blue Nile.</p>
+      <a href="#tana" class="card-link" onclick="event.stopPropagation();">Explore →</a>
+      <div class="booking-buttons">
+        <a href="https://www.getyourguide.com/?partner_id=PTY2GFH&cmp=amraan" 
+           class="cta-btn gold" target="_blank" onclick="event.stopPropagation();">
+          Book on GetYourGuide
+        </a>
+        <a href="https://www.expedia.com/affiliates/expedia-home.tjS22tu" 
+           class="cta-btn gold" target="_blank" onclick="event.stopPropagation();">
+          Book on Expedia
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tour 9: Arba Minch -->
+  <div class="adventure-card" onclick="openTourModal('Arba Minch Lakes & Wildlife', 'Lush forests, panoramic viewpoints, and wildlife in Nech Sar National Park.', 'https://th.bing.com/th?&id=OVP.7aQTZzMBnIEmmhgH3OAXFAHgFo&w=313&h=175&c=7&pid=2.1&rs=1', ['Crocodile Market boat tour', 'Nech Sar National Park', '40 Springs viewpoint', 'Dorze village visit'])">
+    <img src="https://th.bing.com/th?&id=OVP.7aQTZzMBnIEmmhgH3OAXFAHgFo&w=313&h=175&c=7&pid=2.1&rs=1" alt="Arba Minch Lakes and Wildlife">
+    <div class="adventure-card-content">
+      <h3>🦒 Arba Minch Lakes & Wildlife</h3>
+      <p>Lush forests, wildlife encounters, and the famous "Crocodile Market".</p>
+      <a href="#arba" class="card-link" onclick="event.stopPropagation();">Explore →</a>
+      <div class="booking-buttons">
+        <a href="https://www.getyourguide.com/?partner_id=PTY2GFH&cmp=amraan" 
+           class="cta-btn gold" target="_blank" onclick="event.stopPropagation();">
+          Book on GetYourGuide
+        </a>
+        <a href="https://www.expedia.com/affiliates/expedia-home.tjS22tu" 
+           class="cta-btn gold" target="_blank" onclick="event.stopPropagation();">
+          Book on Expedia
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tour 10: Blue Nile Falls (FIXED) -->
+  <div class="adventure-card" onclick="openTourModal('Blue Nile Falls - Tis Issat', 'Ethiopia\'s iconic waterfall — powerful, misty, and unforgettable.', 'https://as1.ftcdn.net/v2/jpg/01/53/13/40/1000_F_153134060_id0Ggio9joo4kxNDhioZqtucnLpDCWxk.jpg', ['Scenic hike', 'Suspension bridge', 'Local villages', 'Panoramic viewpoints'])">
+    <img src="https://as1.ftcdn.net/v2/jpg/01/53/13/40/1000_F_153134060_id0Ggio9joo4kxNDhioZqtucnLpDCWxk.jpg" alt="Blue Nile Falls">
+    <div class="adventure-card-content">
+      <h3>💦 Blue Nile Falls</h3>
+      <p>Ethiopia's iconic waterfall — the "Smoking Water" of Tis Issat.</p>
+      <a href="#blue-nile" class="card-link" onclick="event.stopPropagation();">Explore →</a>
+      <div class="booking-buttons">
+        <a href="https://www.getyourguide.com/?partner_id=PTY2GFH&cmp=amraan" 
+           class="cta-btn gold" target="_blank" onclick="event.stopPropagation();">
+          Book on GetYourGuide
+        </a>
+        <a href="https://www.expedia.com/affiliates/expedia-home.tjS22tu" 
+           class="cta-btn gold" target="_blank" onclick="event.stopPropagation();">
+          Book on Expedia
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tour 11: Axum Obelisk -->
+  <div class="adventure-card" onclick="openTourModal('Axum Obelisk', 'The iconic obelisk of Axum — a symbol of Ethiopia\'s ancient civilization.', 'https://covenantethiopiatours.com/wp-content/uploads/Lalibela-Axum-Rock-Hewn-Churches-Danakil-Depression-Covenant-Ethiopia-Tours-Image-1.webp', ['Axum Obelisks (Stelae)', 'Church of St. Mary of Zion', 'Archaeological Museum', 'Queen of Sheba’s Palace', 'King Ezana’s Inscription'])">
+    <img src="https://covenantethiopiatours.com/wp-content/uploads/Lalibela-Axum-Rock-Hewn-Churches-Danakil-Depression-Covenant-Ethiopia-Tours-Image-1.webp" alt="Axum Obelisk">
+    <div class="adventure-card-content">
+      <h3>🗿 Axum Obelisk</h3>
+      <p>Ancient stelae fields and the heart of Ethiopia’s earliest civilization.</p>
+      <a href="#axum" class="card-link" onclick="event.stopPropagation();">Explore →</a>
+      <div class="booking-buttons">
+        <a href="https://www.getyourguide.com/?partner_id=PTY2GFH&cmp=amraan" 
+           class="cta-btn gold" target="_blank" onclick="event.stopPropagation();">
+          Book on GetYourGuide
+        </a>
+        <a href="https://www.expedia.com/affiliates/expedia-home.tjS22tu" 
+           class="cta-btn gold" target="_blank" onclick="event.stopPropagation();">
+          Book on Expedia
+        </a>
+      </div>
+    </div>
+  </div>
+<div class="social-block">
+  <a href="https://www.facebook.com/ras.moe.9" target="_blank">📘 Facebook</a>
+  <a href="https://www.instagram.com/raslejmoe/" target="_blank">📸 Instagram</a>
+  <a href="https://twitter.com/YourPage" target="_blank">🐦 Twitter</a>
+  <a href="https://www.tiktok.com/@bismillahi610?lang=en" target="_blank">🎵 TikTok</a>
+  <a href="mailto:raslejmoe@gmail.com">📧 Newsletter</a>
+</div>
+
+</div> <!-- END adventures-grid -->
+
+<!-- About Section -->
+<div class="info-section" id="about">
+  <h2>📖 About Amran Tour & Travel</h2>
+  <p>With over 10 years of experience, Amran Tour & Travel is your trusted partner for exploring the wonders of Ethiopia. We offer carefully curated tours that combine history, culture, and adventure, ensuring an unforgettable experience with professional guides and comfortable accommodations.</p>
+  <p>Our team of local experts is passionate about sharing Ethiopia's rich heritage, from the rock-hewn churches of Lalibela to the tribal cultures of the Omo Valley. Every journey is designed to create authentic connections and lasting memories.</p>
+</div>
+
+<!-- Contact Section -->
+<div class="info-section" id="contact">
+  <h2>📞 Contact Us</h2>
+  <div class="contact-details">
+    <p>📞 Phone: <strong>770-568-9920</strong></p>
+    <p>✉️ Email: <strong>mulatm62@gmail.com</strong></p>
+    <p>📍 Address: <strong>631 Sweet Ashley Way, Loganville, GA 30052</strong></p>
+    <p>⏰ Hours: <strong>Monday - Saturday, 9:00 AM - 6:00 PM (EASTERN TIME)</strong></p>
+  </div>
+  <button class="book-btn" onclick="openBookingModal(null, 'General Feedback')">Send Feedback</button>
+</div>
+
+<!-- FOOTER -->
+<footer class="global-footer">
+  <div class="footer-content">
+    <div class="footer-section">
+      <h4>✨ Amran Tour & Travel</h4>
+      <p>Discover the wonders of Ethiopia with expert guides and unforgettable experiences.</p>
+    </div>
+
+    <div class="footer-links">
+      <h4>📌 Quick Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#adventures">Adventures</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#booking">Booking</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-section">
+      <h4>🌍 Follow Us</h4>
+      <p>📘 Facebook | 📸 Instagram | 🐦 Twitter</p>
+      <p>🎵 TikTok | 📧 Newsletter</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2024 Ras_Amran Tour & Travel. All rights reserved. | Designed with ❤️ for Ethiopia</p>
+  </div>
+</footer>
+
+<!-- TOUR DETAIL MODAL (FIXED: Added missing Book button and closing tags) -->
+<div id="tourModal" class="modal">
+  <div class="modal-content">
+    <span class="close-modal" onclick="closeTourModal()">&times;</span>
+    <h2 id="tourModalTitle">Tour Name</h2>
+    <img id="tourModalImage" src="" alt="Tour">
+    <p id="tourModalDesc" style="color: var(--text-muted); line-height: 1.6;"></p>
+    <h3 style="color: var(--gold); margin-top: 16px;">✨ Highlights</h3>
+    <ul id="tourModalHighlights" style="margin-left: 20px; color: var(--text-muted);"></ul>
+    <button class="book-btn" style="margin-top: 24px; width: 100%;" onclick="bookFromTourModal()">Book This Tour</button>
+  </div>
+</div>
+
+<!-- BOOKING MODAL -->
+<div id="bookingModal" class="modal">
+  <div class="modal-content">
+    <span class="close-modal" onclick="closeBookingModal()">&times;</span>
+    <h2>📅 Send an Inquiry</h2>
+    <form id="bookingForm" onsubmit="handleBookingSubmit(event)">
+      <input type="text" id="inquiryTypeInput" placeholder="Inquiry Type" readonly style="background: #1f2937; cursor: not-allowed;">
+      <input type="text" id="userName" placeholder="Your Full Name" required>
+      <input type="email" id="userEmail" placeholder="Your Email Address" required>
+      <input type="tel" id="userPhone" placeholder="Phone Number">
+      <input type="date" id="travelDate" placeholder="Preferred Travel Date (Optional)">
+      <select id="travelers">
+        <option value="1">1 Traveler</option>
+        <option value="2">2 Travelers</option>
+        <option value="3">3 Travelers</option>
+        <option value="4">4 Travelers</option>
+        <option value="5+">5+ Travelers</option>
+      </select>
+      <textarea id="specialRequests" placeholder="Your message, special requests, or questions..."></textarea>
+      <button type="submit" class="book-btn submit-btn">✈️ Send Message</button>
+    </form>
+  </div>
+</div>
+
+<script>
+    // ========== TOUR MODAL FUNCTIONS ==========
+    let currentTourName = '';
+    
+    function openTourModal(name, description, imageUrl, highlights) {
+      currentTourName = name;
+      document.getElementById('tourModalTitle').innerText = name;
+      document.getElementById('tourModalDesc').innerText = description;
+      document.getElementById('tourModalImage').src = imageUrl;
+      
+      const highlightsList = document.getElementById('tourModalHighlights');
+      highlightsList.innerHTML = '';
+      highlights.forEach(highlight => {
+        const li = document.createElement('li');
+        li.innerText = highlight;
+        highlightsList.appendChild(li);
+      });
+      
+      document.getElementById('tourModal').classList.add('active');
+    }
+    
+    function closeTourModal() {
+      document.getElementById('tourModal').classList.remove('active');
+      currentTourName = '';
+    }
+    
+    function bookFromTourModal() {
+      closeTourModal();
+      openBookingModal(currentTourName, 'Tour Booking');
+    }
+    
+    // ========== BOOKING MODAL FUNCTIONS ==========
+    function openBookingModal(tourName, type = 'Tour Booking') {
+      let inquiryText = type;
+      if (tourName) {
+        inquiryText = `Tour: ${tourName}`;
+      }
+      document.getElementById('inquiryTypeInput').value = inquiryText;
+      document.getElementById('bookingModal').classList.add('active');
+    }
+    
+    function closeBookingModal() {
+      document.getElementById('bookingModal').classList.remove('active');
+      document.getElementById('bookingForm').reset();
+    }
+    
+    function handleBookingSubmit(event) {
+      event.preventDefault();
+      
+      const inquiryType = document.getElementById('inquiryTypeInput').value;
+      const userName = document.getElementById('userName').value;
+      const userEmail = document.getElementById('userEmail').value;
+      
+      alert(`Thank you ${userName}!\n\nWe have received your ${inquiryType}.\nOur team will contact you at ${userEmail} within 24 hours.\n\n✨ Amran Tour & Travel ✨`);
+      
+      closeBookingModal();
+    }
+    
+    // ========== CLOSE MODALS WHEN CLICKING OUTSIDE ==========
+    window.onclick = function(event) {
+      const tourModal = document.getElementById('tourModal');
+      const bookingModal = document.getElementById('bookingModal');
+      if (event.target === tourModal) {
+        closeTourModal();
+      }
+      if (event.target === bookingModal) {
+        closeBookingModal();
+      }
+    }
+    
+    // ========== SMOOTH SCROLL FOR NAVIGATION ==========
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        // Don't interfere with modal buttons that might have # in href
+        if (this.getAttribute('href') === '#') {
+            e.preventDefault();
+            return;
+        }
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+    
+    // Prevent card click from bubbling when clicking on interactive elements inside
+    document.querySelectorAll('.adventure-card .cta-btn.gold, .adventure-card .card-link').forEach(el => {
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+      });
+    });
+  </script>
+</body>
